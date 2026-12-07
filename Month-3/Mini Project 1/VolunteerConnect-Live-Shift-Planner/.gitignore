@@ -1,0 +1,24 @@
+venv/
+__pycache__/
+*.py[cod]
+db.sqlite3
+.env
+staticfiles/
+# Backup and local files
+settings_backup.py
+*.sqlite3
+*.log
+
+# Environment and secrets
+.env*
+!.env.example
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+venv/
+
+# Deployment static files
+staticfiles/

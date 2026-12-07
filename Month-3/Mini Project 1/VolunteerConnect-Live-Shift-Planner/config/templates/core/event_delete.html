@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Event | VolunteerConnect</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #263247;
+        }
+
+        header {
+            background: #173b57;
+            color: white;
+            padding: 22px 35px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 70px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+            text-align: center;
+        }
+
+        h2 {
+            color: #dc2626;
+            margin-bottom: 20px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .btn {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 15px;
+            display: inline-block;
+            margin: 10px 5px;
+        }
+
+        .delete-btn {
+            background: #dc2626;
+            color: white;
+        }
+
+        .cancel-btn {
+            background: #64748b;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>VolunteerConnect</h1>
+    <p>Event Management</p>
+</header>
+
+<main class="container">
+
+    <h2>Confirm Event Deletion</h2>
+
+    <p>
+        Are you sure you want to delete this event?
+    </p>
+
+    <p>
+        <strong>{{ event.name }}</strong>
+    </p>
+
+    <p>
+        This action cannot be undone.
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <button type="submit" class="btn delete-btn">
+            Yes, Delete Event
+        </button>
+
+        <a href="{% url 'event_list' %}" class="btn cancel-btn">
+            Cancel
+        </a>
+    </form>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Shift | VolunteerConnect</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f7fb; color: #263247; margin: 0; }
+        header { background: #173b57; color: white; padding: 22px 35px; }
+        .container { max-width: 650px; margin: 60px auto; padding: 30px; background: white; border-radius: 12px; box-shadow: 0 3px 12px #00000012; }
+        h2 { color: #dc2626; margin-bottom: 20px; }
+        .btn { background: #dc2626; color: white; padding: 12px 22px; border: none; border-radius: 6px; cursor: pointer; }
+        .back { margin-left: 12px; color: #173b57; text-decoration: none; }
+        p { margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+<header>
+    <h1>VolunteerConnect</h1>
+    <p>Live Shift Planner</p>
+</header>
+<main class="container">
+    <h2>Delete Shift</h2>
+    <p>Are you sure you want to delete <strong>{{ shift.title }}</strong>?</p>
+    <p>This action cannot be undone.</p>
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" class="btn">Yes, Delete Shift</button>
+        <a href="{% url 'shift_list' %}" class="back">Cancel</a>
+    </form>
+</main>
+</body>
+</html>

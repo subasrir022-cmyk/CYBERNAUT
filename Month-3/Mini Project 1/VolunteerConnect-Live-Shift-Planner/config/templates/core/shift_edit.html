@@ -1,0 +1,38 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Shift | VolunteerConnect</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f4f7fb; color: #263247; margin: 0; }
+        header { background: #173b57; color: white; padding: 22px 35px; }
+        .container { max-width: 750px; margin: 40px auto; padding: 28px; background: white; border-radius: 12px; box-shadow: 0 3px 12px #00000012; }
+        h2 { color: #173b57; margin-bottom: 25px; }
+        form p { margin-bottom: 18px; }
+        input, select { width: 100%; padding: 12px; margin-top: 7px; border: 1px solid #cbd5e1; border-radius: 6px; }
+        .btn { background: #16836b; color: white; padding: 12px 22px; border: none; border-radius: 6px; cursor: pointer; }
+        .back { margin-left: 12px; color: #173b57; text-decoration: none; }
+        .error { color: #dc2626; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+<header>
+    <h1>VolunteerConnect</h1>
+    <p>Live Shift Planner</p>
+</header>
+<main class="container">
+    <h2>Edit Shift</h2>
+    {% if form.errors %}
+        <div class="error">{{ form.errors }}</div>
+    {% endif %}
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn">Update Shift</button>
+        <a href="{% url 'shift_list' %}" class="back">Cancel</a>
+    </form>
+</main>
+</body>
+</html>
