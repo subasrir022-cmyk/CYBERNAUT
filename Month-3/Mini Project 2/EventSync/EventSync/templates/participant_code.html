@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventSync | Check-In Code</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #211A38, #382B50);
+            color: #F5F0E8;
+            font-family: Arial, sans-serif;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 480px;
+            padding: 42px 30px;
+            text-align: center;
+            background: #302747;
+            border: 1px solid #554969;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            color: #D7F36A;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            margin-bottom: 25px;
+        }
+
+        .icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 29px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #C8BFD4;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        .event-info {
+            margin-top: 25px;
+            padding: 18px;
+            background: #211A38;
+            border-radius: 15px;
+            line-height: 1.8;
+        }
+
+        .event-title {
+            color: #D7F36A;
+            font-weight: bold;
+            font-size: 17px;
+        }
+
+        .session-name {
+            color: #F5F0E8;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .code-label {
+            margin-top: 30px;
+            color: #C8BFD4;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        .code {
+            margin: 12px 0 22px;
+            padding: 22px 10px;
+            background: #211A38;
+            border: 1px dashed #D7F36A;
+            border-radius: 16px;
+            color: #D7F36A;
+            font-size: clamp(30px, 9vw, 43px);
+            font-weight: bold;
+            letter-spacing: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .warning {
+            padding: 15px;
+            background: rgba(255, 107, 107, 0.1);
+            border-radius: 12px;
+            color: #FFAAAA;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .expiry {
+            margin-top: 20px;
+            color: #C8BFD4;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .back-button {
+            display: block;
+            margin-top: 27px;
+            padding: 15px;
+            border-radius: 12px;
+            background: #FF6B6B;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .back-button:hover {
+            background: #ff8585;
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            margin-top: 25px;
+            color: #92869F;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 420px) {
+            .card {
+                padding: 32px 20px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .code {
+                letter-spacing: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="card">
+
+        <div class="logo">EVENTSYNC</div>
+
+        <div class="icon">🎟️</div>
+
+        <h1>Your Entry Code</h1>
+
+        <p class="subtitle">
+            Your workshop check-in code is ready!
+        </p>
+
+        <section class="event-info">
+            <div class="event-title">
+                {{ event_title }}
+            </div>
+
+            <div class="session-name">
+                {{ session_name }}
+            </div>
+        </section>
+
+        <div class="code-label">
+            YOUR SIX-DIGIT CHECK-IN CODE
+        </div>
+
+        <div class="code">
+            {{ code }}
+        </div>
+
+        <div class="warning">
+            This code is valid for 5 minutes only.<br>
+            Show this code to the event checker.<br>
+            Do not share it with anyone else.
+        </div>
+
+        <p class="expiry">
+            Expires at: <strong>{{ expires_at }}</strong>
+        </p>
+
+        <a class="back-button"
+           href="{{ url_for('my_registrations') }}">
+            ← Back to My Registrations
+        </a>
+
+        <div class="footer">
+            LIVE WORKSHOP CHECK-IN SYSTEM
+        </div>
+
+    </main>
+
+</body>
+</html>

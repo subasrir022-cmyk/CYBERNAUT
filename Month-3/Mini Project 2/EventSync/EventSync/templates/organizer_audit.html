@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audit History | EventSync</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #F5F0E8;
+            color: #211A38;
+        }
+
+        nav {
+            background: #211A38;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            color: #D7F36A;
+            font: 700 24px 'Space Grotesk';
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 22px;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 45px auto;
+            padding: 0 22px;
+        }
+
+        .eyebrow {
+            color: #E66B67;
+            font-weight: 700;
+            letter-spacing: 2px;
+            font-size: 12px;
+        }
+
+        h1 {
+            font: 700 38px 'Space Grotesk';
+            margin: 10px 0;
+        }
+
+        .subtitle {
+            color: #777185;
+            margin-bottom: 30px;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 8px 30px #211A3810;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th {
+            text-align: left;
+            padding: 16px 12px;
+            color: #777185;
+            font-size: 12px;
+            text-transform: uppercase;
+            border-bottom: 1px solid #eeeaf2;
+        }
+
+        td {
+            padding: 17px 12px;
+            border-bottom: 1px solid #f0edf3;
+            font-size: 14px;
+        }
+
+        .action {
+            font-weight: 700;
+            color: #211A38;
+        }
+
+        .success {
+            color: #287A51;
+            font-weight: 700;
+        }
+
+        .failed {
+            color: #D64D4D;
+            font-weight: 700;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 45px;
+            color: #777185;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 22px;
+            color: #211A38;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        @media(max-width: 600px) {
+            h1 {
+                font-size: 29px;
+            }
+
+            nav {
+                padding: 18px;
+            }
+
+            nav a {
+                margin-left: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="brand">EventSync.</div>
+    <div>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('organizer_events') }}">My Events</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <a class="back" href="{{ url_for('dashboard') }}">← Back to Dashboard</a>
+
+    <div class="eyebrow">ORGANIZER / SYSTEM ACTIVITY</div>
+    <h1>Audit History</h1>
+    <p class="subtitle">
+        Track important activities and security events across EventSync.
+    </p>
+
+    <div class="panel">
+
+        {% if audit_entries %}
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Activity</th>
+                    <th>Performed By</th>
+                    <th>Entity</th>
+                    <th>Result</th>
+                    <th>Date & Time</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for entry in audit_entries %}
+                <tr>
+                    <td class="action">{{ entry['action'] }}</td>
+                    <td>{{ entry['actor_name'] or 'System' }}</td>
+                    <td>
+                        {{ entry['entity_type'] }}
+                        {% if entry['entity_id'] %}
+                        #{{ entry['entity_id'] }}
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if entry['result'] == 'SUCCESS' %}
+                        <span class="success">SUCCESS</span>
+                        {% else %}
+                        <span class="failed">{{ entry['result'] }}</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ entry['created_at'] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% else %}
+
+        <div class="empty">
+            <h3>No activity recorded yet</h3>
+            <p>New system activities will appear here.</p>
+        </div>
+
+        {% endif %}
+
+    </div>
+</div>
+
+</body>
+</html>

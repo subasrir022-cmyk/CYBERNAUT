@@ -1,0 +1,336 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Dashboard | EventSync</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: #F5F0E8;
+            color: #211A38;
+            font-family: 'DM Sans', sans-serif;
+        }
+        nav {
+            background: #211A38;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { font: 700 24px 'Space Grotesk'; color: #D7F36A; }
+        nav a { color: white; text-decoration: none; margin-left: 20px; font-size: 14px; }
+        .container { max-width: 1150px; margin: 42px auto; padding: 0 22px; }
+        .hero {
+            background: #211A38;
+            color: white;
+            padding: 35px;
+            border-radius: 23px;
+        }
+        .hero small { color: #D7F36A; letter-spacing: 2px; }
+        h1, h2, h3 { font-family: 'Space Grotesk'; }
+        .hero h1 { font-size: 32px; margin: 12px 0; }
+        .hero p { color: #d9d3e5; margin-top: 7px; }
+        .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+        .actions a {
+            padding: 11px 17px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 13px;
+        }
+        .back { background: #D7F36A; color: #211A38; }
+        .refresh { background: #ffffff20; color: white; border: 1px solid #ffffff50; }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 17px;
+            margin: 25px 0;
+        }
+        .stat {
+            background: white;
+            border-radius: 18px;
+            padding: 23px;
+            box-shadow: 0 8px 25px #211A380c;
+        }
+        .stat span { color: #817b8d; font-size: 13px; }
+        .stat h2 { font-size: 32px; margin-top: 12px; }
+        .stat:nth-child(2) h2 { color: #23865c; }
+        .stat:nth-child(3) h2 { color: #E58B42; }
+        .stat:nth-child(4) h2 { color: #6553ad; }
+        .table-panel {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            overflow-x: auto;
+        }
+        .table-panel h2 { margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; min-width: 650px; }
+        th {
+            text-align: left;
+            color: #817b8d;
+            font-size: 12px;
+            text-transform: uppercase;
+            padding: 14px;
+            background: #F8F6FA;
+        }
+        td { padding: 16px 14px; border-bottom: 1px solid #eeeaf2; font-size: 13px; }
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+        .present { background: #e3f7eb; color: #218653; }
+        .pending { background: #fff0df; color: #b36b22; }
+        .empty { padding: 25px; color: #817b8d; text-align: center; }
+        @media(max-width: 800px) {
+            .stats { grid-template-columns: repeat(2, 1fr); }
+            .hero h1 { font-size: 26px; }
+        }
+        @media(max-width: 450px) {
+            .stats { grid-template-columns: 1fr 1fr; gap: 10px; }
+            .stat { padding: 16px; }
+            .stat h2 { font-size: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">EventSync.</div>
+    <div>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('organizer_events') }}">My Events</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</nav>
+
+<main class="container">
+
+    <section class="hero">
+        <small>ORGANIZER ANALYTICS / ATTENDANCE</small>
+        <h1>{{ selected_session['session_name'] }}</h1>
+        <p>{{ event['title'] }}</p>
+        <p>{{ event['event_date'] }} &nbsp; | &nbsp; {{ event['location'] or 'Location not specified' }}</p>
+
+        <div class="actions">
+            <a class="back"
+               href="{{ url_for('organizer_sessions', event_id=event['event_id']) }}">
+                â† Back to Sessions
+            </a>
+            <a class="refresh"
+               href="{{ url_for('organizer_attendance', event_id=event['event_id'], session_id=selected_session['session_id']) }}">
+                â†» Refresh Attendance
+            </a>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stat">
+            <span>Total Registered</span>
+            <h2 id="totalRegistered">{{ stats['total_registered'] }}</h2>
+        </div>
+
+        <div class="stat">
+            <span>Checked In</span>
+            <h2 id="checkedIn">{{ stats['checked_in'] }}</h2>
+        </div>
+
+        <div class="stat">
+            <span>Pending</span>
+            <h2 id="pendingCount">{{ stats['pending'] }}</h2>
+        </div>
+
+        <div class="stat">
+            <span>Attendance Rate</span>
+            <h2 id="attendanceRate">{{ percentage }}%</h2>
+        </div>
+    </section>
+
+    <section class="table-panel" id="attendancePanel">
+        <h2>Participant Attendance</h2>
+        <p id="liveStatus" style="margin: 0 0 15px; color: #23865c; font-size: 13px; font-weight: 700;">
+            Connecting to live updates...
+        </p>
+
+        {% if participants %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Participant</th>
+                    <th>Email</th>
+                    <th>Registered At</th>
+                    <th>Check-in Status</th>
+                    <th>Check-in Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for person in participants %}
+                <tr>
+                    <td><strong>{{ person['name'] }}</strong></td>
+                    <td>{{ person['email'] }}</td>
+                    <td>{{ person['registered_at'] }}</td>
+                    <td>
+                        {% if person['checkin_time'] %}
+                            <span class="status present">CHECKED IN</span>
+                        {% else %}
+                            <span class="status pending">PENDING</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ person['checkin_time'] or 'Not checked in' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+            <div class="empty">
+                No registered participants for this session yet.
+            </div>
+        {% endif %}
+    </section>
+
+</main>
+
+    <script>
+    const attendanceApiUrl = "{{ url_for('live_attendance_api', event_id=event['event_id'], session_id=selected_session['session_id']) }}";
+
+    let isRefreshing = false;
+
+    async function refreshAttendance() {
+        if (isRefreshing) return;
+        isRefreshing = true;
+
+        const liveStatus = document.getElementById("liveStatus");
+        const panel = document.getElementById("attendancePanel");
+
+        try {
+            const response = await fetch(attendanceApiUrl, {
+                method: "GET",
+                cache: "no-store",
+                headers: { "Accept": "application/json" }
+            });
+
+            if (!response.ok) {
+                throw new Error("Server returned " + response.status);
+            }
+
+            const data = await response.json();
+
+            if (!data.success) {
+                throw new Error("Unable to retrieve attendance");
+            }
+
+            document.getElementById("totalRegistered").textContent =
+                data.stats.total_registered;
+
+            document.getElementById("checkedIn").textContent =
+                data.stats.checked_in;
+
+            document.getElementById("pendingCount").textContent =
+                data.stats.pending;
+
+            document.getElementById("attendanceRate").textContent =
+                data.stats.percentage + "%";
+
+            panel.querySelectorAll("table, .empty").forEach(element => {
+                element.remove();
+            });
+
+            if (data.participants.length === 0) {
+                const empty = document.createElement("div");
+                empty.className = "empty";
+                empty.textContent =
+                    "No registered participants for this session yet.";
+                panel.appendChild(empty);
+            } else {
+                const table = document.createElement("table");
+                const headings = [
+                    "Participant",
+                    "Email",
+                    "Registered At",
+                    "Check-in Status",
+                    "Check-in Time"
+                ];
+
+                const thead = document.createElement("thead");
+                const headerRow = document.createElement("tr");
+
+                headings.forEach(heading => {
+                    const th = document.createElement("th");
+                    th.textContent = heading;
+                    headerRow.appendChild(th);
+                });
+
+                thead.appendChild(headerRow);
+                table.appendChild(thead);
+
+                const tbody = document.createElement("tbody");
+
+                data.participants.forEach(person => {
+                    const row = document.createElement("tr");
+
+                    const nameCell = document.createElement("td");
+                    const name = document.createElement("strong");
+                    name.textContent = person.name;
+                    nameCell.appendChild(name);
+                    row.appendChild(nameCell);
+
+                    const emailCell = document.createElement("td");
+                    emailCell.textContent = person.email;
+                    row.appendChild(emailCell);
+
+                    const registeredCell = document.createElement("td");
+                    registeredCell.textContent = person.registered_at || "-";
+                    row.appendChild(registeredCell);
+
+                    const statusCell = document.createElement("td");
+                    const status = document.createElement("span");
+
+                    status.className = person.checkin_time
+                        ? "status present"
+                        : "status pending";
+
+                    status.textContent = person.checkin_time
+                        ? "CHECKED IN"
+                        : "PENDING";
+
+                    statusCell.appendChild(status);
+                    row.appendChild(statusCell);
+
+                    const timeCell = document.createElement("td");
+                    timeCell.textContent =
+                        person.checkin_time || "Not checked in";
+                    row.appendChild(timeCell);
+
+                    tbody.appendChild(row);
+                });
+
+                table.appendChild(tbody);
+                panel.appendChild(table);
+            }
+
+            liveStatus.textContent = "● LIVE · Updated just now";
+            liveStatus.style.color = "#23865c";
+
+        } catch (error) {
+            liveStatus.textContent = "● DISCONNECTED · Retrying...";
+            liveStatus.style.color = "#d34b4b";
+            console.error("Attendance update failed:", error);
+        } finally {
+            isRefreshing = false;
+        }
+    }
+
+    refreshAttendance();
+    setInterval(refreshAttendance, 5000);
+    </script>
+</body>
+</html>
+
+

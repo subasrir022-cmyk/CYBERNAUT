@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Registrations | EventSync</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #F5F0E8;
+            color: #211A38;
+            min-height: 100vh;
+        }
+
+        nav {
+            min-height: 76px;
+            padding: 0 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #211A38;
+            color: white;
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .logo span { color: #D7F36A; }
+
+        .nav-right { display: flex; gap: 22px; }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 55px auto;
+            padding: 0 25px;
+        }
+
+        .eyebrow {
+            color: #E56B65;
+            font-weight: 800;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(32px, 5vw, 48px);
+            margin: 10px 0;
+        }
+
+        .subtitle { color: #777187; font-size: 15px; }
+
+        .summary {
+            background: #211A38;
+            color: white;
+            border-radius: 22px;
+            padding: 28px 32px;
+            margin: 35px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .summary h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 23px;
+        }
+
+        .summary p { color: #D1CADF; margin-top: 7px; }
+
+        .count {
+            background: #D7F36A;
+            color: #211A38;
+            width: 65px;
+            height: 65px;
+            border-radius: 18px;
+            display: grid;
+            place-items: center;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .registration-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            border: 1px solid #EAE4DB;
+            transition: .2s;
+        }
+
+        .registration-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(33,26,56,.08);
+        }
+
+        .event-info { min-width: 0; }
+
+        .event-info h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 21px;
+            margin-bottom: 7px;
+        }
+
+        .session-name {
+            color: #E56B65;
+            font-weight: 700;
+            margin-bottom: 13px;
+        }
+
+        .details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 20px;
+            color: #777187;
+            font-size: 13px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .registered { background: #EAF5D0; color: #526C19; }
+        .cancelled { background: #FFE3E1; color: #B84242; }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .cancel-btn, .code-btn {
+            border: none;
+            padding: 11px 17px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .cancel-btn {
+            background: #FFF0EE;
+            color: #D94F50;
+        }
+
+        .cancel-btn:hover {
+            background: #FF6B6B;
+            color: white;
+        }
+
+        .code-btn {
+            background: #211A38;
+            color: #D7F36A;
+        }
+
+        .code-btn:hover {
+            background: #3A2D55;
+        }
+
+        .empty {
+            background: white;
+            text-align: center;
+            border-radius: 22px;
+            padding: 65px 20px;
+        }
+
+        .empty-icon { font-size: 48px; margin-bottom: 15px; }
+        .empty p { color: #777187; margin: 12px 0 22px; }
+
+        .btn {
+            display: inline-block;
+            background: #FF6B6B;
+            color: white;
+            text-decoration: none;
+            padding: 13px 22px;
+            border-radius: 12px;
+            font-weight: 700;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 28px;
+            color: #211A38;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        @media(max-width: 650px) {
+            nav { padding: 0 5%; }
+            .nav-right { gap: 12px; }
+            .nav-right a { font-size: 12px; }
+            .registration-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .summary { padding: 23px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">Event<span>Sync.</span></div>
+
+    <div class="nav-right">
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('explore_events') }}">Explore</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</nav>
+
+<main class="container">
+
+    <div class="eyebrow">YOUR EVENT JOURNEY</div>
+
+    <h1>My Registrations<span style="color:#FF6B6B">.</span></h1>
+
+    <p class="subtitle">
+        Manage your workshops and registered sessions.
+    </p>
+
+    <div class="summary">
+        <div>
+            <h2>Your learning journey</h2>
+            <p>Keep track of the sessions you've joined.</p>
+        </div>
+
+        <div class="count">{{ registrations|length }}</div>
+    </div>
+
+    <h2 class="section-title">Registered Sessions</h2>
+
+    {% if registrations %}
+
+        {% for item in registrations %}
+
+        <div class="registration-card">
+
+            <div class="event-info">
+
+                <h3>{{ item['event_title'] }}</h3>
+
+                <div class="session-name">
+                    {{ item['session_name'] }}
+                </div>
+
+                <div class="details">
+                    <span>📅 {{ item['event_date'] }}</span>
+                    <span>📍 {{ item['location'] }}</span>
+                    <span>🕒 {{ item['start_time'] }} – {{ item['end_time'] }}</span>
+                    <span>📝 {{ item['registered_at'] }}</span>
+                </div>
+
+                {% if item['status'] == 'REGISTERED' %}
+
+                <div class="actions">
+
+                    <form method="POST"
+                          action="{{ url_for('generate_participant_code', session_id=item['session_id']) }}">
+
+                        <button type="submit" class="code-btn">
+                            🎟 Generate Check-In Code
+                        </button>
+
+                    </form>
+
+                    <form method="POST"
+                          action="{{ url_for('cancel_registration', session_id=item['session_id']) }}"
+                          onsubmit="return confirm('Are you sure you want to cancel this registration?');">
+
+                        <button type="submit" class="cancel-btn">
+                            ✕ Cancel Registration
+                        </button>
+
+                    </form>
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+            <div>
+                {% if item['status'] == 'REGISTERED' %}
+                    <span class="status registered">✓ REGISTERED</span>
+                {% else %}
+                    <span class="status cancelled">CANCELLED</span>
+                {% endif %}
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <div class="empty-icon">🎟️</div>
+
+            <h2>No registrations yet</h2>
+
+            <p>Explore events and reserve your first seat!</p>
+
+            <a href="{{ url_for('explore_events') }}" class="btn">
+                Explore Events →
+            </a>
+        </div>
+
+    {% endif %}
+
+    <a href="{{ url_for('dashboard') }}" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,416 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventSync | Explore Events</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --plum: #211A38;
+            --plum-light: #30264D;
+            --coral: #FF6B6B;
+            --lime: #D7F36A;
+            --ivory: #F5F0E8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--ivory);
+            color: var(--plum);
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: var(--plum);
+            color: white;
+            padding: 22px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .brand span {
+            color: var(--lime);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--coral);
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+            padding: 55px 25px;
+        }
+
+        .eyebrow {
+            color: #91869F;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(30px, 5vw, 43px);
+            margin-bottom: 12px;
+        }
+
+        .intro {
+            color: #81798C;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        /* EVENT GRID */
+
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+        }
+
+        .event-card {
+            background: white;
+            border: 1px solid #EAE3DC;
+            border-radius: 20px;
+            padding: 27px;
+            transition: .25s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(33,26,56,.09);
+        }
+
+        .event-icon {
+            width: 52px;
+            height: 52px;
+            background: #FFE2DE;
+            border-radius: 15px;
+            display: grid;
+            place-items: center;
+            font-size: 25px;
+            margin-bottom: 20px;
+        }
+
+        .event-card h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .description {
+            color: #81798C;
+            font-size: 13px;
+            line-height: 1.8;
+            min-height: 45px;
+            margin-bottom: 18px;
+        }
+
+        .event-info {
+            border-top: 1px solid #EEE9E2;
+            padding-top: 15px;
+            color: #625970;
+            font-size: 13px;
+            line-height: 2.2;
+        }
+
+        .session-count {
+            display: inline-block;
+            background: #EDF5CC;
+            color: #46521D;
+            padding: 8px 13px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+            margin-top: 18px;
+        }
+
+        /* VIEW SESSIONS BUTTON */
+
+        .view-btn {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 9px;
+            width: 100%;
+            margin-top: 20px;
+            padding: 14px 18px;
+            background: var(--plum);
+            color: white;
+            border-radius: 11px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .25s;
+        }
+
+        .view-btn:hover {
+            background: var(--coral);
+            color: var(--plum);
+            transform: translateY(-2px);
+        }
+
+        /* EMPTY STATE */
+
+        .empty {
+            background: white;
+            border-radius: 20px;
+            padding: 55px 25px;
+            text-align: center;
+            color: #81798C;
+            border: 1px solid #EAE3DC;
+        }
+
+        .empty-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .empty strong {
+            display: block;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 21px;
+            color: var(--plum);
+            margin-bottom: 10px;
+        }
+
+        /* BACK BUTTON */
+
+        .back {
+            display: inline-block;
+            margin-top: 30px;
+            color: #D95C62;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .back:hover {
+            transform: translateX(-4px);
+        }
+
+        footer {
+            text-align: center;
+            color: #A49BAD;
+            font-size: 10px;
+            margin-top: 45px;
+            letter-spacing: 1px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 600px) {
+
+            .navbar {
+                padding: 18px;
+            }
+
+            .nav-links {
+                gap: 13px;
+            }
+
+            .nav-links a {
+                font-size: 11px;
+            }
+
+            .container {
+                padding: 35px 18px;
+            }
+
+            .event-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <div class="brand">
+            Event<span>Sync</span>
+        </div>
+
+        <div class="nav-links">
+
+            <a href="{{ url_for('dashboard') }}">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('logout') }}">
+                Sign Out ↗
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="container">
+
+        <p class="eyebrow">
+            EVENTSYNC / DISCOVER
+        </p>
+
+        <h1>
+            Find your next experience. ✨
+        </h1>
+
+        <p class="intro">
+            Explore workshops, discover new ideas and find events worth attending.
+        </p>
+
+
+        <!-- EVENT LIST -->
+
+        {% if events %}
+
+            <section class="event-grid">
+
+                {% for event in events %}
+
+                    <article class="event-card">
+
+                        <div class="event-icon">
+                            ✧
+                        </div>
+
+                        <h2>
+                            {{ event["title"] }}
+                        </h2>
+
+                        <p class="description">
+                            {{ event["description"] or "Discover this exciting EventSync experience." }}
+                        </p>
+
+
+                        <!-- EVENT INFORMATION -->
+
+                        <div class="event-info">
+
+                            <div>
+                                📅 {{ event["event_date"] }}
+                            </div>
+
+                            <div>
+                                📍 {{ event["location"] }}
+                            </div>
+
+                        </div>
+
+
+                        <!-- SESSION COUNT -->
+
+                        <span class="session-count">
+
+                            {{ event["session_count"] }}
+
+                            {% if event["session_count"] == 1 %}
+                                Session available
+                            {% else %}
+                                Sessions available
+                            {% endif %}
+
+                        </span>
+
+
+                        <!-- VIEW SESSIONS BUTTON -->
+
+                        <a
+                            class="view-btn"
+                            href="{{ url_for('view_event_sessions', event_id=event['event_id']) }}"
+                        >
+                            View Sessions
+                            <span>→</span>
+                        </a>
+
+                    </article>
+
+                {% endfor %}
+
+            </section>
+
+        {% else %}
+
+            <!-- NO EVENTS -->
+
+            <div class="empty">
+
+                <div class="empty-icon">
+                    ✨
+                </div>
+
+                <strong>
+                    No events available yet.
+                </strong>
+
+                <p>
+                    New workshops will appear here when organizers publish events.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- BACK TO DASHBOARD -->
+
+        <a href="{{ url_for('dashboard') }}" class="back">
+            ← Back to Dashboard
+        </a>
+
+
+        <footer>
+            EVENTSYNC © 2026 · CONNECT. PARTICIPATE. EXPERIENCE.
+        </footer>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,331 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Management | EventSync</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #F5F0E8;
+            color: #211A38;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: #211A38;
+            color: white;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .brand span { color: #D7F36A; }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            border: 1px solid #655D78;
+            padding: 10px 17px;
+            border-radius: 10px;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 45px auto;
+            padding: 0 24px;
+        }
+
+        .heading { margin-bottom: 30px; }
+
+        .eyebrow {
+            color: #E76565;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 36px;
+            margin: 10px 0;
+        }
+
+        .subtitle {
+            color: #777184;
+            font-size: 15px;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 10px 35px rgba(33, 26, 56, 0.06);
+        }
+
+        .panel h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        .panel-description {
+            color: #888294;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #E8E3ED;
+            border-radius: 10px;
+            margin-bottom: 19px;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            background: #FCFBFD;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #E76565;
+            box-shadow: 0 0 0 3px rgba(231, 101, 101, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: #211A38;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 11px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #E76565;
+            transform: translateY(-2px);
+        }
+
+        .message {
+            background: #EFF7D9;
+            color: #42551B;
+            padding: 13px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .event-card {
+            border: 1px solid #EEEAF1;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 15px;
+            background: #FFFEFC;
+        }
+
+        .event-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+        .event-card p {
+            color: #777184;
+            font-size: 13px;
+            margin-top: 7px;
+            line-height: 1.5;
+        }
+
+        .event-tag {
+            display: inline-block;
+            background: #F0F3D9;
+            color: #58652C;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .manage-btn {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 12px 17px;
+            background: #211A38;
+            color: #D7F36A;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .manage-btn:hover {
+            background: #E76565;
+            color: white;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 45px 10px;
+            color: #9992A3;
+            font-size: 14px;
+        }
+
+        .empty-icon {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        @media(max-width: 800px) {
+            .content { grid-template-columns: 1fr; }
+            h1 { font-size: 29px; }
+            .container { margin-top: 30px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="brand">Event<span>Sync.</span></div>
+    <a href="{{ url_for('dashboard') }}" class="nav-link">← Dashboard</a>
+</nav>
+
+<main class="container">
+
+    <div class="heading">
+        <div class="eyebrow">Organizer Workspace</div>
+        <h1>Manage your events.</h1>
+        <p class="subtitle">
+            Create workshops, organize experiences and bring people together.
+        </p>
+    </div>
+
+    <div class="content">
+
+        <section class="panel">
+            <h2>＋ Create New Event</h2>
+            <p class="panel-description">
+                Enter the details of your upcoming event.
+            </p>
+
+            {% if message %}
+                <div class="message">{{ message }}</div>
+            {% endif %}
+
+            <form method="POST">
+
+                <label for="title">Event Name *</label>
+                <input type="text" id="title" name="title"
+                       placeholder="e.g. Future Tech Workshop"
+                       maxlength="150" required>
+
+                <label for="description">Description</label>
+                <textarea id="description" name="description"
+                          placeholder="Tell participants about your event..."></textarea>
+
+                <label for="event_date">Event Date *</label>
+                <input type="date" id="event_date"
+                       name="event_date" required>
+
+                <label for="location">Location *</label>
+                <input type="text" id="location" name="location"
+                       placeholder="e.g. Main Auditorium"
+                       maxlength="200" required>
+
+                <button type="submit" class="submit-btn">
+                    Create Event →
+                </button>
+
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2>Your Events</h2>
+            <p class="panel-description">
+                All events created by your organization.
+            </p>
+
+            {% if events %}
+
+                {% for event in events %}
+
+                    <div class="event-card">
+
+                        <span class="event-tag">EVENT</span>
+
+                        <h3>{{ event['title'] }}</h3>
+
+                        <p>
+                            {{ event['description'] or 'No description provided.' }}
+                        </p>
+
+                        <p>📅 {{ event['event_date'] }}</p>
+                        <p>📍 {{ event['location'] or 'Location not specified' }}</p>
+
+                        <a class="manage-btn"
+                           href="{{ url_for('organizer_sessions', event_id=event['event_id']) }}">
+                            Manage Sessions →
+                        </a>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="empty">
+                    <div class="empty-icon">✦</div>
+                    <h3>No events yet</h3>
+                    <p>Your created events will appear here.</p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </div>
+
+</main>
+
+</body>
+</html>

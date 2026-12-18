@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventSync | Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #F5F0E8;
+            color: #211A38;
+            min-height: 100vh;
+        }
+
+        nav {
+            height: 78px;
+            padding: 0 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #211A38;
+            color: white;
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 25px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .logo span { color: #D7F36A; }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .welcome {
+            font-size: 14px;
+            color: #E8E2F0;
+        }
+
+        .logout {
+            text-decoration: none;
+            color: #211A38;
+            background: #D7F36A;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        main {
+            max-width: 1150px;
+            margin: auto;
+            padding: 65px 25px;
+        }
+
+        .heading { margin-bottom: 40px; }
+
+        .eyebrow {
+            color: #E66B68;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #777080;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid #E9E2DA;
+            min-height: 220px;
+            transition: 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 35px rgba(33, 26, 56, 0.10);
+            border-color: #D7F36A;
+        }
+
+        .card-icon {
+            width: 52px;
+            height: 52px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 15px;
+            background: #F0F4D9;
+            color: #211A38;
+            font-size: 25px;
+            margin-bottom: 25px;
+        }
+
+        .card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #817B89;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .bottom-banner {
+            margin-top: 45px;
+            background: #211A38;
+            color: white;
+            padding: 27px 30px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .bottom-icon {
+            color: #D7F36A;
+            font-size: 35px;
+        }
+
+        .bottom-banner strong {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 17px;
+        }
+
+        .bottom-banner p {
+            color: #C5BDCE;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        footer {
+            text-align: center;
+            color: #918A98;
+            font-size: 11px;
+            letter-spacing: 1px;
+            margin-top: 45px;
+        }
+
+        @media(max-width: 600px) {
+            nav { padding: 0 5%; }
+            .welcome { display: none; }
+            main { padding: 40px 18px; }
+            h1 { font-size: 32px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">EVENT<span>SYNC</span></div>
+
+    <div class="nav-right">
+        <span class="welcome">Welcome, {{ name }}!</span>
+        <a href="{{ url_for('logout') }}" class="logout">Logout ↗</a>
+    </div>
+</nav>
+
+<main>
+
+    <section class="heading">
+        <div class="eyebrow">
+            {% if role == 'ORGANIZER' %}
+                ORGANIZER WORKSPACE
+            {% elif role == 'CHECKER' %}
+                CHECK-IN WORKSPACE
+            {% else %}
+                YOUR PERSONAL SPACE
+            {% endif %}
+        </div>
+
+        <h1>
+            {% if role == 'ORGANIZER' %}
+                Welcome back, Organizer! ✨
+            {% elif role == 'CHECKER' %}
+                Welcome back, Checker! ✨
+            {% else %}
+                Welcome back, {{ name }}! ✨
+            {% endif %}
+        </h1>
+
+        <p class="subtitle">
+            {% if role == 'ORGANIZER' %}
+                Manage your events, organize sessions and monitor participant attendance.
+            {% elif role == 'CHECKER' %}
+                Validate participant codes and manage workshop check-ins.
+            {% else %}
+                Your next experience starts here. Explore workshops, manage registrations and stay connected.
+            {% endif %}
+        </p>
+    </section>
+
+    <section class="cards">
+
+        {% if role == 'ORGANIZER' %}
+
+            <a href="{{ url_for('organizer_events') }}" class="card">
+                <div class="card-icon">◈</div>
+                <h3>Manage Events</h3>
+                <p>Create, organize and manage your workshops and event details.</p>
+            </a>
+
+            <a href="{{ url_for('organizer_events') }}" class="card">
+                <div class="card-icon">▣</div>
+                <h3>Session Management</h3>
+                <p>Create workshop sessions, set timings and manage seat capacity.</p>
+            </a>
+
+            <a href="{{ url_for('organizer_events') }}" class="card">
+                <div class="card-icon">◷</div>
+                <h3>Attendance Dashboard</h3>
+                <p>View session attendance, participant check-ins and pending counts.</p>
+            </a>
+
+        {% elif role == 'CHECKER' %}
+
+            <a href="{{ url_for('checker_checkin') }}" class="card">
+                <div class="card-icon">◷</div>
+                <h3>Session Check-In</h3>
+                <p>Validate participant codes and record session attendance.</p>
+            </a>
+
+        {% else %}
+
+            <a href="{{ url_for('explore_events') }}" class="card">
+                <div class="card-icon">✦</div>
+                <h3>Explore Events</h3>
+                <p>Discover exciting workshops and find experiences that inspire you.</p>
+            </a>
+
+            <a href="{{ url_for('my_registrations') }}" class="card">
+                <div class="card-icon">▣</div>
+                <h3>My Registrations</h3>
+                <p>Keep your workshop registrations organized in one convenient place.</p>
+            </a>
+
+            <a href="{{ url_for('my_registrations') }}" class="card">
+                <div class="card-icon">◷</div>
+                <h3>Session Check-In</h3>
+                <p>Open your registrations and generate a participant check-in code.</p>
+            </a>
+
+        {% endif %}
+
+    </section>
+
+    <div class="bottom-banner">
+        <div class="bottom-icon">✦</div>
+
+        <div>
+            <strong>Every great experience begins with showing up.</strong>
+            <p>Discover. Participate. Make an impact.</p>
+        </div>
+    </div>
+
+    <footer>
+        EVENTSYNC © 2026 · CONNECT. PARTICIPATE. EXPERIENCE.
+    </footer>
+
+</main>
+
+</body>
+</html>

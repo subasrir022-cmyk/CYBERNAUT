@@ -1,0 +1,418 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Sessions | EventSync</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #F5F0E8;
+            color: #211A38;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            height: 76px;
+            padding: 0 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #211A38;
+            color: white;
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: #D7F36A;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user {
+            font-size: 14px;
+            color: #E5DFEF;
+        }
+
+        .logout {
+            text-decoration: none;
+            color: #211A38;
+            background: #D7F36A;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .container {
+            width: 86%;
+            max-width: 1150px;
+            margin: 45px auto;
+        }
+
+        .back {
+            display: inline-block;
+            text-decoration: none;
+            color: #6E6680;
+            font-size: 14px;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .hero {
+            background: #211A38;
+            color: white;
+            padding: 38px;
+            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 35px;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 230px;
+            height: 230px;
+            background: #FF6B6B;
+            opacity: 0.13;
+            border-radius: 50%;
+            right: -65px;
+            top: -80px;
+        }
+
+        .eyebrow {
+            color: #D7F36A;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 36px;
+            margin-bottom: 13px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero p {
+            color: #D7D0E4;
+            line-height: 1.7;
+            max-width: 650px;
+            font-size: 14px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 25px;
+        }
+
+        .count {
+            color: #766D87;
+            font-size: 13px;
+        }
+
+        .message {
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            background: #E7F3D0;
+            color: #35531B;
+            border: 1px solid #B8D88B;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .session-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+        }
+
+        .session-card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid #E9E3D9;
+            box-shadow: 0 8px 25px rgba(33, 26, 56, 0.05);
+            transition: 0.25s;
+        }
+
+        .session-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 32px rgba(33, 26, 56, 0.10);
+        }
+
+        .session-tag {
+            display: inline-block;
+            background: #F0ECF8;
+            color: #68548C;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            margin-bottom: 17px;
+        }
+
+        .session-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 21px;
+            margin-bottom: 18px;
+        }
+
+        .detail {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #F0EDF2;
+            font-size: 13px;
+        }
+
+        .detail span:first-child {
+            color: #827A90;
+        }
+
+        .detail strong {
+            text-align: right;
+            color: #211A38;
+        }
+
+        .seats {
+            margin: 17px 0;
+            background: #F5F0E8;
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .available {
+            color: #477B30;
+        }
+
+        .full {
+            color: #D94D4D;
+        }
+
+        .register-btn {
+            display: block;
+            width: 100%;
+            border: none;
+            background: #FF6B6B;
+            color: white;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-family: inherit;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .register-btn:hover {
+            background: #E95757;
+            transform: translateY(-2px);
+        }
+
+        .disabled-btn {
+            background: #D9D5DE;
+            color: #77717F;
+            cursor: not-allowed;
+        }
+
+        .disabled-btn:hover {
+            background: #D9D5DE;
+            transform: none;
+        }
+
+        .empty {
+            background: white;
+            text-align: center;
+            padding: 55px 20px;
+            border-radius: 20px;
+            color: #766D87;
+        }
+
+        .empty h3 {
+            color: #211A38;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #8B8396;
+            font-size: 12px;
+        }
+
+        @media(max-width: 600px) {
+            .navbar {
+                padding: 0 5%;
+            }
+
+            .container {
+                width: 90%;
+                margin-top: 28px;
+            }
+
+            .hero {
+                padding: 27px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .user {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Event<span>Sync.</span></div>
+
+        <div class="nav-right">
+            <span class="user">Welcome, {{ session.get('name', 'Participant') }}</span>
+            <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <a href="{{ url_for('explore_events') }}" class="back">
+            ← Back to Explore Events
+        </a>
+
+        <section class="hero">
+            <div class="eyebrow">EVENTSYNC / SESSION EXPLORER</div>
+            <h1>{{ event['title'] }}</h1>
+            <p>{{ event['description'] or 'Explore the sessions available for this event and reserve your seat.' }}</p>
+        </section>
+
+        {% if message %}
+            <div class="message">
+                {{ message }}
+            </div>
+        {% endif %}
+
+        <div class="section-heading">
+            <h2>Available Sessions</h2>
+            <span class="count">{{ sessions|length }} session(s)</span>
+        </div>
+
+        {% if sessions %}
+
+            <div class="session-grid">
+
+                {% for item in sessions %}
+
+                    <article class="session-card">
+
+                        <span class="session-tag">WORKSHOP SESSION</span>
+
+                        <h3>{{ item['session_name'] }}</h3>
+
+                        <div class="detail">
+                            <span>Start Time</span>
+                            <strong>{{ item['start_time'] }}</strong>
+                        </div>
+
+                        <div class="detail">
+                            <span>End Time</span>
+                            <strong>{{ item['end_time'] }}</strong>
+                        </div>
+
+                        <div class="detail">
+                            <span>Total Capacity</span>
+                            <strong>{{ item['capacity'] }}</strong>
+                        </div>
+
+                        <div class="seats">
+                            {% if item['available_seats'] > 0 %}
+                                <span class="available">
+                                    ✓ {{ item['available_seats'] }} seats available
+                                </span>
+                            {% else %}
+                                <span class="full">
+                                    ✕ Fully Booked
+                                </span>
+                            {% endif %}
+                        </div>
+
+                        {% if item['available_seats'] > 0 %}
+
+                            <form method="POST"
+                                  action="{{ url_for('register_session', session_id=item['session_id']) }}">
+
+                                <button type="submit" class="register-btn">
+                                    Register Now →
+                                </button>
+
+                            </form>
+
+                        {% else %}
+
+                            <button class="register-btn disabled-btn" disabled>
+                                Session Full
+                            </button>
+
+                        {% endif %}
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="empty">
+                <h3>No Sessions Available</h3>
+                <p>There are currently no sessions added to this event.</p>
+            </div>
+
+        {% endif %}
+
+    </main>
+
+    <footer>
+        © 2026 EventSync · Make Every Moment Count.
+    </footer>
+
+</body>
+</html>
